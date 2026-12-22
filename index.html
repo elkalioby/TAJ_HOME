@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <title>تاج النت | بوابة الفروع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #0a355c;
+      --primary-light: #1e6cb3;
+      --accent: #0d9488;
+      --bg-deep: #07192f;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(30, 108, 179, 0.35), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(13, 148, 136, 0.28), transparent 40%),
+        linear-gradient(145deg, #07192f 0%, #0f3d6e 52%, #092542 100%);
+      overflow-x: hidden;
+    }
+
+    .portal-shell {
+      width: 100%;
+      max-width: 960px;
+      text-align: center;
+    }
+
+    /* الشعار والعنوان */
+    .brand-header {
+      margin-bottom: 42px;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .brand-icon {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 10px #2dd4bf;
+    }
+
+    .brand-header h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-header p {
+      font-size: clamp(14px, 2vw, 16.5px);
+      color: #cbd5e1;
+      font-weight: 600;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* شبكة البطاقات */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .branch-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 24px;
+      padding: 36px 28px 30px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 24px 55px rgba(2, 12, 27, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
+      animation: fadeUp 0.75s ease both;
+    }
+
+    .branch-card:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .branch-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+    }
+
+    .branch-card.two::before {
+      background: linear-gradient(90deg, var(--accent) 0%, #14b8a6 100%);
+    }
+
+    .branch-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 32px 68px rgba(2, 12, 27, 0.45);
+      border-color: #93c5fd;
+    }
+
+    .branch-card.two:hover {
+      border-color: #5eead4;
+    }
+
+    .card-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      margin-bottom: 18px;
+    }
+
+    .branch-card.two .card-badge {
+      background: #f0fdfa;
+      color: var(--accent);
+      border-color: #99f6e4;
+    }
+
+    .card-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 18px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      box-shadow: 0 12px 24px rgba(15, 76, 129, 0.28);
+    }
+
+    .branch-card.two .card-icon {
+      background: linear-gradient(135deg, var(--accent) 0%, #0f766e 100%);
+      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.28);
+    }
+
+    .branch-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      direction: ltr;
+    }
+
+    .branch-subtitle {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .enter-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .branch-card.two .enter-btn {
+      background: linear-gradient(135deg, var(--accent) 0%, #0f766e 100%);
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+    }
+
+    .branch-card:hover .enter-btn {
+      box-shadow: 0 12px 26px rgba(15, 76, 129, 0.36);
+    }
+
+    .branch-card.two:hover .enter-btn {
+      box-shadow: 0 12px 26px rgba(13, 148, 136, 0.36);
+    }
+
+    .arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .branch-card:hover .arrow {
+      transform: translateX(-5px);
+    }
+
+    /* التذييل */
+    .portal-footer {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(203, 213, 225, 0.78);
+      animation: fadeUp 0.9s ease both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      .branches-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .branch-card {
+        padding: 28px 22px 24px;
+      }
+
+      .brand-header {
+        margin-bottom: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="portal-shell">
+    <header class="brand-header">
+      <div class="brand-icon" aria-hidden="true">📡</div>
+      <div class="brand-pill">
+        <span class="dot"></span>
+        <span>بوابة إدارة الفروع — TAJNET</span>
+      </div>
+      <h1>تاج النت</h1>
+      <p>اختر الفرع المطلوب للدخول إلى نظام المبيعات والمخزون والحسابات الخاص به</p>
+    </header>
+
+    <section class="branches-grid" aria-label="اختيار الفرع">
+      <!-- الفرع الأول: TAJ ONE -->
+      <a href="https://one.tajnet.net" class="branch-card one">
+        <span class="card-badge">الفرع الأول</span>
+        <div class="card-icon" aria-hidden="true">🏬</div>
+        <h2 class="branch-title">TAJ ONE</h2>
+        <p class="branch-subtitle">المخزون • نقطة البيع • الخزينة • التقارير</p>
+        <span class="enter-btn">
+          <span>الدخول إلى النظام</span>
+          <span class="arrow">←</span>
+        </span>
+      </a>
+
+      <!-- الفرع الثاني: TAJ TOW -->
+      <a href="https://two.tajnet.net" class="branch-card two">
+        <span class="card-badge">الفرع الثاني</span>
+        <div class="card-icon" aria-hidden="true">🏢</div>
+        <h2 class="branch-title">TAJ TOW</h2>
+        <p class="branch-subtitle">المخزون • نقطة البيع • الخزينة • التقارير</p>
+        <span class="enter-btn">
+          <span>الدخول إلى النظام</span>
+          <span class="arrow">←</span>
+        </span>
+      </a>
+    </section>
+
+    <footer class="portal-footer">
+      © <span id="year"></span> تاج النت (TajNet) — جميع الحقوق محفوظة
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
