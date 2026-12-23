@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>جاري التحميل...</title>
+  <title>Taj Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -14,6 +14,8 @@
       --text-muted: #94a3b8;
       --glass-bg: rgba(255, 255, 255, 0.03);
       --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-hover-bg: rgba(255, 255, 255, 0.06);
+      --glass-hover-border: rgba(255, 255, 255, 0.2);
     }
 
     * {
@@ -37,19 +39,20 @@
     /* إضاءة خلفية ناعمة متحركة */
     .ambient-glow {
       position: absolute;
-      width: 450px;
-      height: 450px;
+      width: 500px;
+      height: 500px;
       background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(139, 92, 246, 0.08) 45%, transparent 70%);
       border-radius: 50%;
-      filter: blur(40px);
+      filter: blur(45px);
       animation: pulseGlow 6s ease-in-out infinite alternate;
       z-index: 0;
+      pointer-events: none;
     }
 
-    /* البطاقة الزجاجية المركزية */
+    /* ================= شاشة التحميل ================= */
     .loader-card {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(16px);
@@ -60,9 +63,15 @@
       max-width: 380px;
       text-align: center;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* حلقة التحميل الاحترافية */
+    .loader-card.hide {
+      opacity: 0;
+      transform: scale(0.92) translateY(-15px);
+      pointer-events: none;
+    }
+
     .spinner-wrapper {
       position: relative;
       width: 84px;
@@ -92,7 +101,6 @@
       animation: spinReverse 1.8s linear infinite;
     }
 
-    /* نقطة أو شعار مركزي */
     .core-dot {
       width: 14px;
       height: 14px;
@@ -102,11 +110,9 @@
       animation: breathe 1.5s ease-in-out infinite;
     }
 
-    /* النصوص */
     .brand-title {
       font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
       margin-bottom: 8px;
       background: linear-gradient(90deg, #ffffff, #cbd5e1);
       -webkit-background-clip: text;
@@ -118,10 +124,8 @@
       color: var(--text-muted);
       min-height: 24px;
       margin-bottom: 24px;
-      transition: opacity 0.3s ease;
     }
 
-    /* شريط التقدم */
     .progress-track {
       width: 100%;
       height: 6px;
@@ -144,6 +148,143 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-muted);
+      direction: ltr;
+    }
+
+    /* ================= شاشة اختيار الأيقونات ================= */
+    .selection-screen {
+      position: absolute;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      width: 90%;
+      max-width: 620px;
+      opacity: 0;
+      transform: scale(0.95) translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .selection-screen.show {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      z-index: 3;
+    }
+
+    .selection-header {
+      text-align: center;
+    }
+
+    .selection-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .selection-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .icons-grid {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .taj-card {
+      position: relative;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      width: 220px;
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.35s ease,
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .taj-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      background: var(--glass-hover-bg);
+      border-color: var(--glass-hover-border);
+    }
+
+    /* توهج مخصص لكل أيقونة عند التمرير */
+    .taj-card.taj-one:hover {
+      box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.35);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .taj-card.taj-two:hover {
+      box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.35);
+      border-color: rgba(139, 92, 246, 0.45);
+    }
+
+    /* دائرة الأيقونة المتوهجة */
+    .icon-ring {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .taj-one .icon-ring {
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+    }
+
+    .taj-two .icon-ring {
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.2);
+      color: #a78bfa;
+    }
+
+    .taj-card:hover .icon-ring {
+      transform: scale(1.08);
+    }
+
+    .taj-one:hover .icon-ring {
+      box-shadow: 0 0 35px rgba(59, 130, 246, 0.45);
+    }
+
+    .taj-two:hover .icon-ring {
+      box-shadow: 0 0 35px rgba(139, 92, 246, 0.45);
+    }
+
+    .icon-ring svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .taj-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
       direction: ltr;
     }
 
@@ -171,7 +312,8 @@
 
   <div class="ambient-glow"></div>
 
-  <div class="loader-card">
+  <!-- 1. شاشة التحميل -->
+  <div class="loader-card" id="loaderCard">
     <div class="spinner-wrapper">
       <div class="ring-outer"></div>
       <div class="ring-inner"></div>
@@ -187,12 +329,45 @@
     <div class="progress-percent" id="progressPercent">0%</div>
   </div>
 
+  <!-- 2. شاشة أيقونات Taj One و Taj Two -->
+  <div class="selection-screen" id="selectionScreen">
+    <div class="selection-header">
+      <h2>اختر البوابة للدخول</h2>
+      <p>انقر على الأيقونة للمتابعة</p>
+    </div>
+
+    <div class="icons-grid">
+      <!-- أيقونة Taj One -->
+      <a href="#taj-one" class="taj-card taj-one">
+        <div class="icon-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11H2z"/>
+            <path d="M2 21h20"/>
+          </svg>
+        </div>
+        <span class="taj-name">Taj One</span>
+      </a>
+
+      <!-- أيقونة Taj Two -->
+      <a href="#taj-two" class="taj-card taj-two">
+        <div class="icon-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11H2z"/>
+            <path d="M2 21h20"/>
+          </svg>
+        </div>
+        <span class="taj-name">Taj Two</span>
+      </a>
+    </div>
+  </div>
+
   <script>
+    const loaderCard = document.getElementById('loaderCard');
+    const selectionScreen = document.getElementById('selectionScreen');
     const progressFill = document.getElementById('progressFill');
     const progressPercent = document.getElementById('progressPercent');
     const statusText = document.getElementById('statusText');
 
-    // رسائل عامة واحترافية
     const messages = [
       { threshold: 0, text: 'جاري تهيئة مساحة العمل...' },
       { threshold: 30, text: 'جاري الاتصال الآمن...' },
@@ -203,13 +378,20 @@
     let progress = 0;
 
     const interval = setInterval(() => {
-      progress += Math.floor(Math.random() * 8) + 2;
+      progress += Math.floor(Math.random() * 9) + 3;
       if (progress >= 100) {
         progress = 100;
         clearInterval(interval);
         statusText.textContent = 'جاهز للانطلاق';
-        // يمكنك هنا إخفاء شاشة التحميل أو الانتقال للصفحة الرئيسية
-        // window.location.href = '/dashboard';
+
+        // إخفاء الانترو وإظهار أيقونتي Taj One و Taj Two
+        setTimeout(() => {
+          loaderCard.classList.add('hide');
+          setTimeout(() => {
+            loaderCard.style.display = 'none';
+            selectionScreen.classList.add('show');
+          }, 450);
+        }, 400);
       }
 
       progressFill.style.width = `${progress}%`;
@@ -221,7 +403,7 @@
           break;
         }
       }
-    }, 180);
+    }, 150);
   </script>
 </body>
 </html>
